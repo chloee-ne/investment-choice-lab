@@ -189,6 +189,13 @@ function serializeResultsToCsv(rows) {
   });
   return csvLines.join("\n");
 }
+function resolveCondition(selected, rng = Math.random) {
+  if (selected === "random") {
+    return rng() < 0.5 ? "standard" : "neutral_summary";
+  }
+    return selected;
+}
+
 
 function initApp() {
   let runner = null;
@@ -359,12 +366,7 @@ function initApp() {
     sessionInput.value = sessionId;
 
     const selected = conditionSelect.value;
-    const condition =
-      selected === "random"
-        ? Math.random() < 0.5
-          ? "standard"
-          : "neutral_summary"
-        : selected;
+    const condition = resolveCondition(conditionSelect.value);
 
     runner = createSessionRunner({ sessionId, condition });
     hasDownloadedCsv = false;
@@ -415,6 +417,7 @@ if (typeof module !== "undefined" && module.exports) {
     createTrialResult,
     createSessionRunner,
     escapeCsvCell,
-    serializeResultsToCsv
+    serializeResultsToCsv,
+    resolveCondition
   };
 }
