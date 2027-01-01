@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investment Choice Lab — 2×2 Choice Exercise</title>
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Experimental Methods &amp; Data Analysis Exercise</span>
+      <h1>Investment Choice Lab (Portfolio 1 vs. Portfolio 2)</h1>
+      <p class="subtitle">
+        A browser-based 2×2 choice exercise exploring how expected return premiums (2 vs. 6 percentage points) and annual volatility (12% vs. 24% SD) relate to hypothetical portfolio selections and response times. <strong>For methods practice only—not investment advice or a personal risk assessment.</strong>
+      </p>
+    </header>
+
+    <!-- Screen 1: Setup -->
+    <section id="intro-screen">
+      <div class="info-banner">
+        <strong>How to read the numbers:</strong> Each round asks you to imagine allocating <strong>$1,000</strong> for one year between two hypothetical portfolios. <strong>Annual Volatility (SD)</strong> indicates how widely annual returns can swing around the average—it is <em>not</em> the probability of losing money. Expected returns are hypothetical and not guaranteed.
+      </div>
+
+      <div class="form-group">
+        <label for="condition-select">Display Condition</label>
+        <select id="condition-select">
+          <option value="random">Randomize (50% Standard / 50% Neutral Summary)</option>
+          <option value="standard">Standard Display (Return &amp; Volatility Only)</option>
+          <option value="neutral_summary">Neutral Summary (Adds Plain-Language Trade-Off Note)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="session-id">Local Session ID (auto-generated, optional to edit)</label>
+        <input type="text" id="session-id" />
+        <p class="field-hint">
+          Used only to name the CSV file saved to your device. All responses stay locally in your browser—no data is sent to any server.
+        </p>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary">Start 8-Round Task</button>
+    </section>
+
+    <!-- Screen 2: Trial -->
+    <section id="trial-screen" class="hidden">
+      <div class="progress-row">
+        <span id="trial-counter">Round 1 of 8</span>
+        <span id="condition-label">Condition: Standard</span>
+      </div>
+
+      <div class="info-banner" style="margin-bottom: 14px;">
+        <strong>Volatility (SD)</strong> shows how widely annual returns can fluctuate around the expected average—not the chance of a loss. Portfolio positions are counterbalanced across rounds.
+      </div>
+
+      <div id="summary-note-box" class="summary-box-note hidden">
+        <strong>Neutral Trade-Off Summary:</strong> <span id="summary-note-text"></span>
+      </div>
+
+      <div class="cards">
+        <div class="asset-card">
+          <div>
+            <h2>Portfolio 1</h2>
+            <ul class="metrics">
+              <li><span>Expected Annual Return</span><strong id="ret-1">--</strong></li>
+              <li><span>Annual Volatility (SD)</span><strong id="vol-1">--</strong></li>
+            </ul>
+          </div>
+          <button id="choose-1-btn" class="btn btn-primary">Choose Portfolio 1</button>
+        </div>
+
+        <div class="asset-card">
+          <div>
+            <h2>Portfolio 2</h2>
+            <ul class="metrics">
+              <li><span>Expected Annual Return</span><strong id="ret-2">--</strong></li>
+              <li><span>Annual Volatility (SD)</span><strong id="vol-2">--</strong></li>
+            </ul>
+          </div>
+          <button id="choose-2-btn" class="btn btn-primary">Choose Portfolio 2</button>
+        </div>
+      </div>
+
+      <p class="note">Hypothetical one-year allocation ($1,000). Expected returns are illustrative and not guaranteed.</p>
+    </section>
+
+    <!-- Screen 3: Summary & Export -->
+    <section id="results-screen" class="hidden">
+      <h2 style="margin-bottom: 8px; color: #0f172a;">Session Summary</h2>
+      <p id="summary-text" style="margin-bottom: 12px; line-height: 1.55; font-size: 0.94rem;"></p>
+
+      <div class="summary-grid">
+        <div class="summary-box">
+          <div class="label">Higher-Volatility Choices</div>
+          <div class="value" id="stat-high-vol">--</div>
+        </div>
+        <div class="summary-box">
+          <div class="label">Session Response Time (Mean / Median)</div>
+          <div class="value" id="stat-rt">--</div>
+        </div>
+      </div>
+
+      <p class="note" style="margin-top: 0; margin-bottom: 12px;">
+        <strong>Note on timing &amp; choices:</strong> Response times are logged strictly as a descriptive record of this run (and may reflect pauses or quick clicks), not an evaluation of decision speed or skill. Because Portfolio 1 and Portfolio 2 are counterbalanced across rounds, the table below indicates which option carried higher volatility in each round.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Round</th>
+              <th>2×2 Cell<br />(Prem / Vol)</th>
+              <th>Portfolio 1<br />(Ret / Vol)</th>
+              <th>Portfolio 2<br />(Ret / Vol)</th>
+              <th>Higher-Vol<br />Option</th>
+              <th>Your Choice</th>
+              <th>Response Time</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+
+      <button id="download-csv-btn" class="btn btn-primary">Download Session Data (.csv)</button>
+      <button id="restart-btn" class="btn btn-outline">Run Again</button>
+    </section>
+  </main>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
