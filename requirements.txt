@@ -5,3 +5,4 @@ seaborn>=0.13
 statsmodels>=0.14
 jupyterlab>=4.0
 ipykernel>=6.0
+nbconvert>=7.0
