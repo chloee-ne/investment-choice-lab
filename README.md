@@ -16,7 +16,7 @@ Behavioral-finance choice tasks often require paid survey platforms or manual po
 - **Interactive 2×2 Web App (`index.html`, `style.css`, `app.js`):** Counterbalanced 8-round choice task (`Portfolio 1` vs. `Portfolio 2`, balanced 4:4), double-click button-lock protection, auto-generated local session IDs, and one-click CSV export with formula-injection sanitization.
 - **Design Documentation (`PROJECT_BRIEF.md`):** Research questions, working hypotheses (H1–H3), experimental controls, and econometric specification.
 - **End-to-End Analytics Pipeline (`analysis.ipynb` & `sample_experiment_data.csv`):** Executed Jupyter Notebook featuring 2×2 cell summaries, counterbalancing checks, visualizations, and session-clustered OLS & Logistic regression models verified on a synthetic pilot dataset (32 simulated sessions × 8 rounds = 256 rows).
-- **Automated Verification (`tests/` & GitHub Actions):** Zero-dependency Node and Python unit tests verifying 2×2 trial balance, session-runner choice-locking logic (logic-level, without full browser/DOM timer simulation), CSV schema integrity and sanitization, and Python dependency safety on every push.
+- **Automated Verification (`tests/` & GitHub Actions):** Node unit tests, Python dataset schema tests, Playwright headless-browser E2E tests (verifying the live DOM, 350 ms button lockout, 8-round completion, and CSV download), automated notebook execution, and `pip-audit` dependency checks on every push.
 
 ![Synthetic Pilot Preview](experiment_results_preview.png)
 
@@ -36,7 +36,9 @@ jupyter lab analysis.ipynb
 
 ```bash
 node --test tests/app.test.js
-python3 -m unittest discover -s tests -p "test_*.py" -v
+python3 -m unittest tests/test_data_schema.py -v
+# Optional browser E2E test (requires: pip install playwright && playwright install chromium)
+python3 -m unittest tests/e2e_browser_test.py -v
 ```
 
 ## Note on Synthetic Data
