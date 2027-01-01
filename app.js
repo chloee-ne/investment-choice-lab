@@ -365,7 +365,6 @@ function initApp() {
     const sessionId = sessionInput.value.trim() || generateDemoId();
     sessionInput.value = sessionId;
 
-    const selected = conditionSelect.value;
     const condition = resolveCondition(conditionSelect.value);
 
     runner = createSessionRunner({ sessionId, condition });
