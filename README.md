@@ -3,19 +3,25 @@
 [![CI](https://github.com/chloee-ne/investment-choice-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/chloee-ne/investment-choice-lab/actions/workflows/ci.yml)
 
 **Live Web App:** https://chloee-ne.github.io/investment-choice-lab/  
-**Methodology & Design Notes:** [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) · **Analysis Notebook:** [`analysis.ipynb`](analysis.ipynb)
+**Methodology & Design Notes:** [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) · **Analysis Notebook:** [`analysis.ipynb`](analysis.ipynb) · **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
 
 An interactive behavioral-finance web application and Python econometric analysis pipeline exploring how expected return premiums (`2` vs. `6` percentage points), annual volatility (`12%` vs. `24%` SD), and neutral plain-language trade-off summaries relate to binary portfolio choices and response times.
 
 > **Disclaimer:** Built as an interactive educational and research-methods showcase—not investment advice, a personal risk assessment, or an approved human-subjects study. All session data stays locally in the browser until exported as CSV.
 
-## Why This Exists
-Behavioral-finance choice tasks often require paid survey platforms or manual post-processing before econometric modeling. This project pairs a zero-backend, browser-native 2×2 experiment (enforcing counterbalancing, inter-trial lockouts, and a fixed 16-column CSV schema) with a ready-to-run Pandas/statsmodels notebook in one transparent repository.
+![Investment Choice Lab Web App Preview](app_preview.png)
+
+## Who This Is For & How It Compares
+This repository is designed for **behavioral-finance students**, **instructors running quick classroom risk/return demos**, and **researchers prototyping a focused 2×2 binary choice task** before investing in full lab infrastructure.
+
+If you are choosing between this prototype and established open-source experiment tools:
+- **Compared with [oTree](https://www.otree.org/):** oTree is better suited for multi-player, real-time, or server-logged laboratory studies, but requires Python/Django hosting and a backend database. Investment Choice Lab is a static HTML/CSS/JS app that runs directly on GitHub Pages or from a local file with zero server setup.
+- **Compared with [jsPsych](https://www.jspsych.org/):** jsPsych provides a flexible plugin framework for building many types of behavioral and cognitive paradigms. Investment Choice Lab trades that generality for a lightweight, dependency-free 2×2 portfolio task wired directly to a fixed 16-column CSV schema and a schema-validated Pandas/statsmodels notebook.
 
 ## Highlights
-- **Interactive 2×2 Web App (`index.html`, `style.css`, `app.js`):** Counterbalanced 8-round choice task (`Portfolio 1` vs. `Portfolio 2`, balanced 4:4), double-click button-lock protection, auto-generated local session IDs, and one-click CSV export with formula-injection sanitization.
-- **Design Documentation (`PROJECT_BRIEF.md`):** Research questions, working hypotheses (H1–H3), experimental controls, and econometric specification.
-- **End-to-End Analytics Pipeline (`analysis.ipynb` & `sample_experiment_data.csv`):** Jupyter Notebook (verified via CI execution) featuring schema & per-session 4:4 counterbalancing assertions, 2×2 cell summaries, visualizations, and session-clustered OLS & Logistic regression models on the bundled synthetic pilot dataset (32 simulated sessions × 8 rounds = 256 rows) or local browser exports.
+- **Interactive 2×2 Web App (`index.html`, `style.css`, `app.js`):** Counterbalanced 8-round choice task (`Portfolio 1` vs. `Portfolio 2`, balanced 4:4), mobile-friendly side-by-side cards, 350 ms inter-trial button-lock protection, auto-generated local session IDs, unsaved-CSV confirmation on restart, and one-click CSV export with formula-injection sanitization.
+- **Design Documentation (`PROJECT_BRIEF.md`):** Research questions, working hypotheses (H1–H3), experimental controls, privacy notes, and econometric specification.
+- **End-to-End Analytics Pipeline (`analysis.ipynb` & `sample_experiment_data.csv`):** Executed Jupyter Notebook (verified via CI) featuring schema & per-session 4:4 counterbalancing assertions, single-session fallback guard, 2×2 cell summaries, visualizations, and session-clustered OLS & Logistic regression models on the bundled synthetic pilot dataset (32 simulated sessions × 8 rounds = 256 rows) or local browser exports.
 - **Automated Verification (`tests/` & GitHub Actions):** Node unit tests, Python dataset schema tests, Playwright headless-browser E2E tests (verifying the live DOM, 350 ms button lockout, 8-round completion, mobile side-by-side layout, and CSV download), automated notebook execution, and `pip-audit` dependency checks on every push.
 
 ![Synthetic Pilot Preview](experiment_results_preview.png)
