@@ -11,7 +11,8 @@ const {
   median,
   createSessionRunner,
   escapeCsvCell,
-  serializeResultsToCsv
+  serializeResultsToCsv,
+  resolveCondition
 } = require("../app.js");
 
 test("buildTrialSequence creates exactly 8 rounds with 2 replicates per 2x2 cell", () => {
@@ -140,4 +141,10 @@ test("median and buildNeutralSummaryNote compute expected outputs", () => {
   assert.ok(note.includes(trial.higher_vol_position));
   assert.ok(note.includes(`${trial.high_ret.toFixed(1)}%`));
   assert.ok(note.includes(`${trial.high_vol_sd.toFixed(1)}%`));
+});
+test("resolveCondition supports explicit conditions and both random branches", () => {
+  assert.equal(resolveCondition("standard"), "standard");
+  assert.equal(resolveCondition("neutral_summary"), "neutral_summary");
+  assert.equal(resolveCondition("random", () => 0.1), "standard");
+  assert.equal(resolveCondition("random", () => 0.9), "neutral_summary");
 });
