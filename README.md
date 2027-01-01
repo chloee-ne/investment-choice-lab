@@ -15,8 +15,8 @@ Behavioral-finance choice tasks often require paid survey platforms or manual po
 ## Highlights
 - **Interactive 2×2 Web App (`index.html`, `style.css`, `app.js`):** Counterbalanced 8-round choice task (`Portfolio 1` vs. `Portfolio 2`, balanced 4:4), double-click button-lock protection, auto-generated local session IDs, and one-click CSV export with formula-injection sanitization.
 - **Design Documentation (`PROJECT_BRIEF.md`):** Research questions, working hypotheses (H1–H3), experimental controls, and econometric specification.
-- **End-to-End Analytics Pipeline (`analysis.ipynb` & `sample_experiment_data.csv`):** Executed Jupyter Notebook featuring 2×2 cell summaries, counterbalancing checks, visualizations, and session-clustered OLS & Logistic regression models verified on a synthetic pilot dataset (32 simulated sessions × 8 rounds = 256 rows).
-- **Automated Verification (`tests/` & GitHub Actions):** Node unit tests, Python dataset schema tests, Playwright headless-browser E2E tests (verifying the live DOM, 350 ms button lockout, 8-round completion, and CSV download), automated notebook execution, and `pip-audit` dependency checks on every push.
+- **End-to-End Analytics Pipeline (`analysis.ipynb` & `sample_experiment_data.csv`):** Jupyter Notebook (verified via CI execution) featuring schema & per-session 4:4 counterbalancing assertions, 2×2 cell summaries, visualizations, and session-clustered OLS & Logistic regression models on the bundled synthetic pilot dataset (32 simulated sessions × 8 rounds = 256 rows) or local browser exports.
+- **Automated Verification (`tests/` & GitHub Actions):** Node unit tests, Python dataset schema tests, Playwright headless-browser E2E tests (verifying the live DOM, 350 ms button lockout, 8-round completion, mobile side-by-side layout, and CSV download), automated notebook execution, and `pip-audit` dependency checks on every push.
 
 ![Synthetic Pilot Preview](experiment_results_preview.png)
 
@@ -31,6 +31,8 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 jupyter lab analysis.ipynb
 ```
+
+By default, `analysis.ipynb` loads `sample_experiment_data.csv`. To analyze your own exported browser runs instead, create a local `exports/` folder (ignored by Git), drop one or more exported `.csv` files into it, and re-run the notebook.
 
 **Automated tests:**
 
