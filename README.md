@@ -1,18 +1,18 @@
-# Investment Choice Lab — JS & Python Practice Exercise
+# Investment Choice Lab
 
-A compact self-directed coding and experimental-methods exercise combining a local **HTML/CSS/JavaScript** 2×2 binary choice task with a **Python (Pandas / Seaborn / Statsmodels)** analysis notebook.
+**Live Web App:** https://chloee-ne.github.io/investment-choice-lab/  
+**Methodology & Design Notes:** [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) · **Analysis Notebook:** [`analysis.ipynb`](analysis.ipynb)
 
-> **Note:** Built purely for coding and research-methods practice—not a public product, investment tool, or human-subjects study. All session exports stay locally in the browser.
+An interactive behavioral-finance web application and Python econometric analysis pipeline exploring how expected return premiums (`2` vs. `6` percentage points), annual volatility (`12%` vs. `24%` SD), and neutral plain-language trade-off summaries relate to binary portfolio choices and response times.
 
-## Repository Contents
-- `index.html`, `style.css`, `app.js`: Local 8-round 2×2 choice interface (`2` vs. `6` pp return premium × `12%` vs. `24%` SD volatility), counterbalanced 4:4 across `Portfolio 1` and `Portfolio 2`, with button-lock double-click protection and client-side CSV export.
-- `PROJECT_BRIEF.md`: Neutral design notes covering the research question, H1–H3 hypotheses, 2×2 factorial structure, and econometric specification.
-- `sample_experiment_data.csv`: **Synthetic pilot dataset** (32 simulated sessions × 8 rounds = 256 rows) matching the exact CSV export schema of `app.js`.
-- `analysis.ipynb`: Executed Jupyter Notebook containing 2×2 cell summaries, counterbalancing checks, visualizations, and session-clustered OLS/Logit code (run on synthetic data for pipeline verification only).
-- `experiment_results_preview.png`: Summary chart generated from the synthetic pilot dataset.
+> **Disclaimer:** Built as an interactive educational and research-methods showcase—not investment advice, a personal risk assessment, or an approved human-subjects study. All session data stays locally in the browser until exported as CSV.
 
-## Running Locally
-1. Open `index.html` directly in any browser to test the 8-round task and export a local `.csv` file.
-2. Open `analysis.ipynb` in Jupyter (`pandas`, `seaborn`, `statsmodels`) to inspect or re-run the analysis pipeline.
+## Highlights
+- **Interactive 2×2 Web App (`index.html`, `style.css`, `app.js`):** Counterbalanced 8-round choice task (`Portfolio 1` vs. `Portfolio 2`, balanced 4:4), double-click button-lock protection, auto-generated local session IDs, and one-click CSV export.
+- **Design Documentation (`PROJECT_BRIEF.md`):** Research questions, working hypotheses (H1–H3), experimental controls, and econometric specification.
+- **End-to-End Analytics Pipeline (`analysis.ipynb` & `sample_experiment_data.csv`):** Executed Jupyter Notebook featuring 2×2 cell summaries, counterbalancing checks, visualizations, and session-clustered OLS & Logistic regression models verified on a synthetic pilot dataset (32 simulated sessions × 8 rounds = 256 rows).
 
-*No empirical findings, effect sizes, or p-values are reported in this README because the bundled CSV is synthetic.*
+![Synthetic Pilot Preview](experiment_results_preview.png)
+
+## Note on Synthetic Data
+The bundled `sample_experiment_data.csv` dataset is simulated solely to validate the data schema, balance checks, and econometric code; accordingly, no empirical findings or *p*-values are claimed in this README.
