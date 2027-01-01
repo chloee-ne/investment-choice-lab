@@ -47,7 +47,6 @@ The bundled `sample_experiment_data.csv` dataset is simulated solely to validate
 - **Planned next steps:**
   - Record an optional post-lockout reaction time column alongside total render-to-click RT.
   - Support configurable return/volatility parameter presets via URL parameters for classroom demos.
-  - Add an optional, privacy-preserving backend collector template for approved pilot studies.
-
+- **Automated Verification (`tests/` & GitHub Actions):** Zero-dependency Node and Python unit tests verifying 2×2 trial balance, session-runner choice-locking logic (logic-level, without full browser/DOM timer simulation), CSV schema integrity and sanitization, and Python dependency safety on every push.
 ## License
 Released under the [MIT License](LICENSE).
