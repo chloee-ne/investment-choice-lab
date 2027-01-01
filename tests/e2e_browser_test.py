@@ -159,7 +159,13 @@ class TestInvestmentChoiceLabE2E(unittest.TestCase):
                 expected_high = "1" if dom["chosen"] == row["higher_vol_position"] else "0"
                 self.assertEqual(row["chose_higher_vol"], expected_high)
                 self.assertGreaterEqual(int(row["reaction_time_ms"]), 350)
-
+            # After downloading CSV, clicking Run Again should NOT prompt a confirm dialog
+            post_download_dialogs = []
+            page.on("dialog", lambda d: (post_download_dialogs.append(d.message), d.dismiss()))
+            page.click("#restart-btn")
+            self.assertEqual(post_download_dialogs, [])
+            page.locator("#intro-screen").wait_for(state="visible", timeout=3000)
+            
             self.assertEqual(page_errors, [])
             browser.close()
 
