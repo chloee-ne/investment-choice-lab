@@ -13,3 +13,4 @@ investment_choices_*.csv
 .DS_Store
 Thumbs.db
 .vscode/
+exports/
