@@ -14,5 +14,17 @@ An interactive behavioral-finance web application and Python econometric analysi
 
 ![Synthetic Pilot Preview](experiment_results_preview.png)
 
+## How to Run
+**Web app:** open `index.html` in a browser, or use the live link above.
+
+**Notebook** (from the repository folder):
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+jupyter lab analysis.ipynb
+```
+
 ## Note on Synthetic Data
 The bundled `sample_experiment_data.csv` dataset is simulated solely to validate the data schema, balance checks, and econometric code; accordingly, no empirical findings or *p*-values are claimed in this README.

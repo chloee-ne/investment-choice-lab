@@ -124,10 +124,12 @@ function renderTrial() {
     summaryNoteBox.classList.add("hidden");
   }
 
-  // Unlock buttons after brief inter-trial lockout and start RT timer when interactive
+  // RT is measured from the moment the round is rendered, so it includes the lockout
+  trialStartTime = performance.now();
+
+  // Unlock buttons after brief inter-trial lockout
   unlockTimer = setTimeout(() => {
     setChoiceButtonsDisabled(false);
-    trialStartTime = performance.now();
     unlockTimer = null;
   }, INTER_TRIAL_LOCK_MS);
 }
