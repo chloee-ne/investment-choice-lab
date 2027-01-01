@@ -194,6 +194,7 @@ function initApp() {
   let runner = null;
   let trialStartTime = 0;
   let unlockTimer = null;
+  let hasDownloadedCsv = false;
 
   const introScreen = document.getElementById("intro-screen");
   const trialScreen = document.getElementById("trial-screen");
@@ -350,6 +351,7 @@ function initApp() {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+    hasDownloadedCsv = true;
   }
 
   document.getElementById("start-btn").addEventListener("click", () => {
@@ -365,6 +367,7 @@ function initApp() {
         : selected;
 
     runner = createSessionRunner({ sessionId, condition });
+    hasDownloadedCsv = false;
 
     introScreen.classList.add("hidden");
     resultsScreen.classList.add("hidden");
@@ -377,6 +380,12 @@ function initApp() {
   document.getElementById("download-csv-btn").addEventListener("click", downloadCSV);
 
   document.getElementById("restart-btn").addEventListener("click", () => {
+    if (runner && runner.getState().results.length > 0 && !hasDownloadedCsv) {
+      const proceed = window.confirm(
+        "You have not downloaded your session CSV yet. Start a new run and discard these results?"
+      );
+      if (!proceed) return;
+    }
     if (unlockTimer) {
       clearTimeout(unlockTimer);
       unlockTimer = null;
