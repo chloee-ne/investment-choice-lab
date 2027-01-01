@@ -15,7 +15,7 @@ An interactive behavioral-finance web application and Python econometric analysi
 This repository is designed for **behavioral-finance students**, **instructors running quick classroom risk/return demos**, and **researchers prototyping a focused 2×2 binary choice task** before investing in full lab infrastructure.
 
 If you are choosing between this prototype and established open-source experiment tools:
-- **Compared with [oTree](https://www.otree.org/):** oTree is better suited for multi-player, real-time, or server-logged laboratory studies, but requires Python/Django hosting and a backend database. Investment Choice Lab is a static HTML/CSS/JS app that runs directly on GitHub Pages or from a local file with zero server setup.
+- **Compared with [oTree](https://www.otree.org/):** oTree is better suited for multi-player, real-time, or server-logged laboratory studies, but requires a hosted Python server and a database. Investment Choice Lab is a static HTML/CSS/JS app that runs directly on GitHub Pages or from a local file with zero server setup.
 - **Compared with [jsPsych](https://www.jspsych.org/):** jsPsych provides a flexible plugin framework for building many types of behavioral and cognitive paradigms. Investment Choice Lab trades that generality for a lightweight, dependency-free 2×2 portfolio task wired directly to a fixed 16-column CSV schema and a schema-validated Pandas/statsmodels notebook.
 
 ## Highlights
