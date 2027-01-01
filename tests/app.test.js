@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const {
   BASE_RET,
   BASE_VOL,
+  INTER_TRIAL_LOCK_MS,
   CSV_COLUMNS,
   buildTrialSequence,
   buildNeutralSummaryNote,
@@ -16,6 +17,7 @@ const {
 test("buildTrialSequence creates exactly 8 rounds with 2 replicates per 2x2 cell", () => {
   const trials = buildTrialSequence();
   assert.equal(trials.length, 8);
+  assert.equal(INTER_TRIAL_LOCK_MS, 350);
 
   const cellCounts = {};
   for (const t of trials) {
@@ -58,7 +60,7 @@ test("buildTrialSequence enforces strict 4:4 Portfolio 1 / Portfolio 2 balance a
   }
 });
 
-test("createSessionRunner blocks clicks while locked and records exactly one choice per round", () => {
+test("createSessionRunner blocks clicks while locked and records accurate chose_higher_vol and RT", () => {
   const runner = createSessionRunner({
     sessionId: "TEST-001",
     condition: "standard"
@@ -69,22 +71,36 @@ test("createSessionRunner blocks clicks while locked and records exactly one cho
   assert.equal(runner.getState().results.length, 0);
 
   // Unlock and simulate rapid double-click on round 1
+  const round1Trial = runner.getState().currentTrial;
   runner.unlock();
-  const first = runner.submitChoice("Portfolio 1", 850, "2027-01-01T00:00:00.000Z");
+  const first = runner.submitChoice(round1Trial.higher_vol_position, 850.4, "2027-01-01T00:00:00.000Z");
   const duplicate = runner.submitChoice("Portfolio 2", 860, "2027-01-01T00:00:00.010Z");
 
   assert.ok(first !== null);
   assert.equal(duplicate, null);
+  assert.equal(first.chose_higher_vol, 1);
+  assert.equal(first.reaction_time_ms, 850);
   assert.equal(runner.getState().results.length, 1);
   assert.equal(runner.getState().currentIndex, 1);
   assert.equal(runner.getState().isChoiceLocked, true);
 
-  // Complete remaining 7 rounds
-  for (let i = 1; i < 8; i++) {
+  // Round 2: intentionally pick the lower-volatility portfolio and verify chose_higher_vol === 0
+  const round2Trial = runner.getState().currentTrial;
+  const lowerPos = round2Trial.higher_vol_position === "Portfolio 1" ? "Portfolio 2" : "Portfolio 1";
+  runner.unlock();
+  const second = runner.submitChoice(lowerPos, 1120.6, "2027-01-01T00:00:01.000Z");
+  assert.equal(second.chose_higher_vol, 0);
+  assert.equal(second.reaction_time_ms, 1121);
+
+  // Complete remaining 6 rounds
+  for (let i = 2; i < 8; i++) {
+    const trial = runner.getState().currentTrial;
+    const chosen = i % 2 === 0 ? "Portfolio 1" : "Portfolio 2";
     runner.unlock();
-    const rec = runner.submitChoice("Portfolio 2", 1000 + i * 50, "2027-01-01T00:00:01.000Z");
+    const rec = runner.submitChoice(chosen, 1000 + i * 50, "2027-01-01T00:00:01.000Z");
     assert.ok(rec !== null);
     assert.equal(rec.display_order, i + 1);
+    assert.equal(rec.chose_higher_vol, chosen === trial.higher_vol_position ? 1 : 0);
   }
 
   // Extra click after round 8 is ignored
