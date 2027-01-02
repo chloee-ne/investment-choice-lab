@@ -36,7 +36,7 @@ test("buildTrialSequence creates exactly 8 rounds with 2 replicates per 2x2 cell
   });
 });
 
-test("buildTrialSequence enforces strict 4:4 Portfolio 1 / Portfolio 2 balance across 50 runs", () => {
+test("buildTrialSequence enforces strict 4:4 session and 1:1 per-cell Portfolio 1 / Portfolio 2 balance across 50 runs", () => {
   for (let run = 0; run < 50; run++) {
     const trials = buildTrialSequence();
     const p1High = trials.filter((t) => t.higher_vol_position === "Portfolio 1");
@@ -44,7 +44,16 @@ test("buildTrialSequence enforces strict 4:4 Portfolio 1 / Portfolio 2 balance a
 
     assert.equal(p1High.length, 4);
     assert.equal(p2High.length, 4);
-
+    const cellPosCounts = {};
+    for (const t of trials) {
+      if (!cellPosCounts[t.cell_id]) {
+        cellPosCounts[t.cell_id] = { "Portfolio 1": 0, "Portfolio 2": 0 };
+      }
+      cellPosCounts[t.cell_id][t.higher_vol_position] += 1;
+    }
+    for (const cellId of ["P2_V12", "P2_V24", "P6_V12", "P6_V24"]) {
+      assert.deepEqual(cellPosCounts[cellId], { "Portfolio 1": 1, "Portfolio 2": 1 });
+    }
     for (const t of trials) {
       if (t.higher_vol_position === "Portfolio 1") {
         assert.equal(t.p1_ret, t.high_ret);
