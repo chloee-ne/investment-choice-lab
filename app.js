@@ -56,14 +56,12 @@ function shuffle(array) {
 }
 
 function buildTrialSequence() {
-  const shuffledCells = shuffle(CELLS_2X2);
-  const positions = shuffle([
-    "Portfolio 1", "Portfolio 1", "Portfolio 1", "Portfolio 1",
-    "Portfolio 2", "Portfolio 2", "Portfolio 2", "Portfolio 2"
-  ]);
-
-  return shuffledCells.map((cell, idx) => {
-    const higherVolPos = positions[idx];
+  // CELLS_2X2 lists each cell twice in a row: one copy per screen position.
+  const balanced = CELLS_2X2.map((cell, i) => ({
+    cell,
+    higherVolPos: i % 2 === 0 ? "Portfolio 1" : "Portfolio 2"
+    }));
+  return shuffle(balanced).map(({ cell, higherVolPos }, idx) => {
     const p1IsHigh = higherVolPos === "Portfolio 1";
     const highRet = Number((BASE_RET + cell.return_premium_pp).toFixed(1));
 
